@@ -55,6 +55,16 @@ def test_analytical_types_and_brazilian_values():
     assert converted.column(4).to_pylist() == ["00123", None]
 
 
+def test_date_columns_accept_tse_timestamps_and_keep_the_date():
+    batch = pa.record_batch(
+        [pa.array(["06/04/2025 18:28:19"])], names=["DT_RECEBIMENTO_BU_HOR_TSE"]
+    )
+
+    converted = convert_batch(batch, schema_for(batch.schema.names))
+
+    assert converted.column(0)[0].as_py().isoformat() == "2025-04-06"
+
+
 @pytest.mark.parametrize(
     ("name", "value"),
     [

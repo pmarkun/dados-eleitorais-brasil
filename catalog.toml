@@ -46,3 +46,55 @@ member_pattern = "^despesas_contratadas_candidatos_{year}_(?P<uf>[A-Z]{{2}}|BRAS
 [[datasets.expenses.outputs]]
 name = "paid"
 member_pattern = "^despesas_pagas_candidatos_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[datasets.polling_places]
+label = "Eleitorado por local de votação"
+package = "eleitorado-{year}"
+included_in_all = false
+resource_patterns = ["^Eleitorado por local de votação"]
+
+[[datasets.polling_places.outputs]]
+name = "main"
+member_pattern = "^eleitorado_local_votacao_{year}\\.csv$"
+
+[datasets.electorate_profiles]
+label = "Perfil do eleitorado por seção eleitoral"
+package = "eleitorado-{year}"
+resource_scope = "per_uf"
+included_in_all = false
+resource_patterns = ["^{uf} - Perfil do eleitorado por seção eleitoral"]
+
+[[datasets.electorate_profiles.outputs]]
+name = "main"
+member_pattern = "^perfil_eleitor_secao_{year}_[A-Z]{{2}}\\.csv$"
+
+[datasets.section_votes]
+label = "Votação por seção eleitoral"
+package = "resultados-{year}"
+resource_scope = "per_uf"
+included_in_all = false
+resource_patterns = ["^{uf} - Votação por seção eleitoral"]
+
+[[datasets.section_votes.outputs]]
+name = "main"
+member_pattern = "^votacao_secao_{year}_[A-Z]{{2}}\\.csv$"
+
+[datasets.section_turnout]
+label = "Detalhe da apuração por seção eleitoral"
+package = "resultados-{year}"
+resource_patterns = ["^Detalhe da apuração por seção eleitoral$"]
+included_in_all = false
+
+[[datasets.section_turnout.outputs]]
+name = "main"
+member_pattern = "^detalhe_votacao_secao_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[datasets.municipality_codes]
+label = "Correspondência de municípios TSE e IBGE"
+package = "codigos-oficiais-de-uf-e-municipios-segundo-o-tse-e-o-ibge"
+resource_patterns = ["^Códigos oficiais de UF e municípios segundo o"]
+included_in_all = false
+
+[[datasets.municipality_codes.outputs]]
+name = "main"
+member_pattern = "^municipio_tse_ibge\\.csv$"

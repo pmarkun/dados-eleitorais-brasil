@@ -1,197 +1,211 @@
 # Dados Eleitorais Brasil
 
-Pipeline reproduzível para baixar dados oficiais do Tribunal Superior Eleitoral
-(TSE), convertê-los diretamente para **Parquet analítico** e disponibilizar uma
-camada SQL com **DuckDB**.
+Pipeline e biblioteca Python para transformar dados oficiais do TSE em
+Parquet/DuckDB e cruzar locais de votação com setores do Censo 2022.
 
-[![Release](https://img.shields.io/github/v/release/pmarkun/dados-eleitorais-brasil?label=dados)](https://github.com/pmarkun/dados-eleitorais-brasil/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-15%20passing-brightgreen)](#desenvolvimento)
+[![Release](https://img.shields.io/github/v/release/pmarkun/dados-eleitorais-brasil?include_prereleases&label=dados)](https://github.com/pmarkun/dados-eleitorais-brasil/releases)
+[![Tests](https://img.shields.io/badge/tests-pytest-brightgreen)](#desenvolvimento)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-O projeto preserva todas as colunas publicadas pelo TSE, aplica tipos
-conservadores, valida cada partição e elimina os ZIPs temporários somente depois
-da conversão. A base pronta pode ser baixada na página de
-[Releases](https://github.com/pmarkun/dados-eleitorais-brasil/releases/latest).
+O projeto tem dois domínios públicos:
 
-## Base publicada
+- `tse_eleicoes.electoral`: acesso às famílias eleitorais e ao DuckDB;
+- `tse_eleicoes.territorial`: sincronização, construção, relatório e leitura dos
+  produtos eleição × Censo × UF.
 
-A release `v1.0.0` cobre as eleições de 2018, 2020, 2022 e 2024:
+Análises de candidaturas e peças editoriais são experimentos, não fazem parte
+da API. Por padrão ficam em `$TSE_DATA_DIR/experiments/index.html`, fora do
+repositório e dos releases de dados reutilizáveis.
 
-| Tabela | Registros | Conteúdo |
-|---|---:|---|
-| `candidates` | 1.081.246 | Candidaturas e características eleitorais |
-| `votes` | 19.758.780 | Votação nominal por município e zona |
-| `revenues` | 4.964.810 | Receitas declaradas por candidatos |
-| `expenses_contracted` | 12.341.121 | Despesas contratadas |
-| `expenses_paid` | 10.699.957 | Pagamentos associados às despesas |
-| **Total** | **48.845.914** | 528 partições, aproximadamente 1,4 GB |
+## Instalação e ambiente
 
-Os dados são distribuídos em pacotes independentes para permitir downloads
-seletivos:
-
-- `candidates-2018-2024.tar.zst`
-- `votes-2018-2024.tar.zst`
-- `revenues-2018-2024.tar.zst`
-- `expenses-2018-2024.tar.zst`
-- `metadata-2018-2024.tar.zst`
-- `SHA256SUMS`
-
-O pacote `metadata` contém o manifesto de proveniência, o dicionário em Markdown
-e o schema JSON. Todos os arquivos possuem checksum SHA-256.
-
-## Começando pela release
-
-Depois de baixar os pacotes desejados, extraia-os para a mesma pasta:
+No NixOS, entre sempre pelo ambiente do projeto:
 
 ```bash
-mkdir tse-data
-tar --zstd -xf candidates-2018-2024.tar.zst -C tse-data
-tar --zstd -xf votes-2018-2024.tar.zst -C tse-data
-tar --zstd -xf revenues-2018-2024.tar.zst -C tse-data
-tar --zstd -xf expenses-2018-2024.tar.zst -C tse-data
-tar --zstd -xf metadata-2018-2024.tar.zst -C tse-data
+nix develop
+uv sync --all-groups
+uv run tse-eleicoes --help
 ```
 
-Para criar o banco DuckDB com views portáveis para o local onde os arquivos
-foram extraídos:
+Também é possível executar um comando isolado:
 
 ```bash
-uv sync
-uv run tse-eleicoes database --data-dir ./tse-data
+nix develop --command uv run tse-eleicoes catalog
 ```
 
-O arquivo `tse-data/eleicoes.duckdb` contém views, não uma segunda cópia dos
-dados. Uma consulta simples em Python:
+## Módulo eleitoral
+
+A release `v1.0.0` contém 48.845.914 registros das eleições de 2018, 2020,
+2022 e 2024, em 528 partições e aproximadamente 1,4 GB. Os pacotes independentes
+incluem candidaturas, votos, receitas, despesas e metadados com SHA-256.
+
+Para reconstruir os dados:
+
+```bash
+export TSE_DATA_DIR=/caminho/para/tse-data
+nix develop --command uv run tse-eleicoes sync \
+  --years 2018:2024:2 --datasets all --data-dir "$TSE_DATA_DIR"
+nix develop --command uv run tse-eleicoes database --data-dir "$TSE_DATA_DIR"
+```
+
+Use a API para carregar somente uma família/partição:
 
 ```python
-import duckdb
+from tse_eleicoes.electoral import ElectoralDataset
 
-with duckdb.connect("tse-data/eleicoes.duckdb", read_only=True) as con:
-    resultado = con.sql("""
-        SELECT year, NR_CANDIDATO, NM_CANDIDATO,
-               total_votes, total_revenues, total_expenses_paid
+data = ElectoralDataset("/caminho/para/tse-data")
+vereadores_sp = data.read("candidates", year=2024, uf="SP")
+
+with data.connect() as con:
+    maiores = con.sql("""
+        SELECT NM_CANDIDATO, total_votes
         FROM candidate_metrics
-        WHERE DS_CARGO = 'VEREADOR' AND uf = 'SP'
+        WHERE year = 2024 AND uf = 'SP' AND DS_CARGO = 'VEREADOR'
         ORDER BY total_votes DESC
         LIMIT 20
     """).df()
 ```
 
-## Reconstruindo a base
+Famílias públicas: `candidates`, `votes`, `revenues`,
+`expenses_contracted`, `expenses_paid`, `polling_places`,
+`electorate_profiles`, `section_votes`, `section_turnout` e
+`municipality_codes`.
 
-O projeto usa [uv](https://docs.astral.sh/uv/) para gerenciar o ambiente:
+## Módulo territorial
 
-```bash
-uv sync --all-groups
-```
+O módulo associa cada setor censitário inteiro ao local de votação válido mais
+próximo dentro do mesmo município. É uma aproximação territorial por Voronoi
+discreto: ela descreve a vizinhança do local, não afirma onde cada eleitor mora.
 
-Uma execução baixa, converte e valida todos os datasets suportados, remove os
-ZIPs e atualiza documentação e DuckDB:
-
-```bash
-uv run tse-eleicoes sync \
-  --years 2018:2024:2 \
-  --datasets all \
-  --data-dir /caminho/para/tse-data
-```
-
-Também é possível executar as etapas separadamente:
+Uma execução completa baixa as fontes, transforma, cruza, documenta e gera o
+relatório de validação:
 
 ```bash
-uv run tse-eleicoes catalog
-uv run tse-eleicoes list --years 2020,2024 --datasets all
-uv run tse-eleicoes download --years 2024 --datasets all --data-dir ./tse-data
-uv run tse-eleicoes transform --years 2024 --datasets all --data-dir ./tse-data
-uv run tse-eleicoes docs --data-dir ./tse-data
-uv run tse-eleicoes database --data-dir ./tse-data
+export TSE_DATA_DIR=/caminho/para/tse-data
+nix develop --command uv run tse-eleicoes territory-sync \
+  --election-year 2024 --census-year 2022 --ufs SP \
+  --data-dir "$TSE_DATA_DIR"
 ```
 
-Use `--keep-raw` no `sync` para preservar os ZIPs ou `--ufs SP,RJ` para gerar
-somente algumas UFs. Os arquivos nacionais `*_BRASIL.csv`, que repetem as
-partições estaduais, são ignorados por padrão.
+Para reprocessar somente o cruzamento ou o relatório:
 
-## Organização
+```bash
+nix develop --command uv run tse-eleicoes territory-build \
+  --election-year 2024 --census-year 2022 --ufs SP \
+  --data-dir "$TSE_DATA_DIR"
+nix develop --command uv run tse-eleicoes territory-report \
+  --election-year 2024 --census-year 2022 --ufs SP \
+  --data-dir "$TSE_DATA_DIR"
+```
+
+Leitura programática de uma partição:
+
+```python
+from tse_eleicoes.territorial import TerritoryPartition
+
+sp = TerritoryPartition(
+    "/caminho/para/tse-data",
+    election_year=2024,
+    census_year=2022,
+    uf="SP",
+)
+locais = sp.read("polling_sites")             # GeoDataFrame
+indicadores = sp.read("site_context_indicators")
+print(sp.report_path)
+```
+
+Produtos territoriais reutilizáveis:
+
+| Família | Granularidade | SP 2024 × Censo 2022 |
+|---|---|---:|
+| `polling_sites` | local físico de votação | 10.526 |
+| `sector_site_assignments` | setor atribuído a um local | 102.072 |
+| `site_demographic_profiles` | categoria demográfica por local e fonte | 314.916 |
+| `site_context_indicators` | indicador contextual por local | 322.389 |
+| `site_profile_comparison` | discrepância Censo × eleitorado TSE | 31.304 |
+| `site_turnout` | comparecimento por local | 10.526 |
+| `site_vote_results` | votação por local e votável | 2.077.202 |
+
+Os sete objetos do piloto ocupam aproximadamente 133 MiB em
+Parquet/GeoParquet. A distribuição territorial nos releases inclui também o
+relatório HTML, auditoria e checksums, mas exclui fontes brutas e experimentos.
+
+### Fontes e limites
+
+As fontes são o [Portal de Dados Abertos do TSE](https://dadosabertos.tse.jus.br/),
+os [Agregados por Setores Censitários do Censo
+2022](https://www.ibge.gov.br/estatisticas/sociais/trabalho/22827-censo-demografico-2022.html)
+e a [Malha de Setores
+Censitários](https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/26565-malhas-de-setores-censitarios-divisoes-intramunicipais.html).
+
+Locais sem coordenadas válidas, inclusive o sentinela `(-1, -1)`, ou fora do
+município são excluídos e registrados em `quality/territory/`. A comparação de
+idade começa em Censo 15–19 versus TSE 16–19. Valores protegidos com `X` pelo
+IBGE não são imputados. O perfil censitário é ecológico e não substitui o perfil
+real do eleitorado do local; por isso o produto mantém as duas fontes e mede sua
+discrepância.
+
+Para limitar o risco de pressão de memória em estados grandes:
+
+```bash
+systemd-run --user --scope --collect \
+  -p MemoryHigh=8G -p MemoryMax=10G -p MemorySwapMax=2G \
+  nix develop --command uv run tse-eleicoes territory-build \
+  --election-year 2024 --census-year 2022 --ufs SP \
+  --data-dir "$TSE_DATA_DIR"
+```
+
+O DuckDB usa por padrão `2GB` e duas threads. Ajuste com
+`TSE_DUCKDB_MEMORY_LIMIT` e `TSE_DUCKDB_THREADS`.
+
+## Organização do código e dos dados
 
 ```text
-tse-data/
+src/tse_eleicoes/
+  electoral/                  # API de leitura eleitoral
+  territorial/                # API, fontes, construção e relatório territorial
+  cli.py                      # comandos operacionais
+  catalog.py + catalog.toml   # descoberta das fontes
+  transform.py                # normalização TSE -> Parquet
+  documentation.py            # dicionário/schema gerados
+  database.py                 # views DuckDB
+
+$TSE_DATA_DIR/
   manifest.json
   eleicoes.duckdb
-  documentation/
-    parquets.md
-    parquets.schema.json
-  quality/
   parquet/
     candidates/year=2024/uf=SP/data.parquet
-    votes/year=2024/uf=SP/data.parquet
-    revenues/year=2024/uf=SP/data.parquet
-    expenses/type=contracted/year=2024/uf=SP/data.parquet
-    expenses/type=paid/year=2024/uf=SP/data.parquet
-  raw/                         # temporário
+    polling_sites/election_year=2024/census_year=2022/uf=SP/data.parquet
+    sector_site_assignments/election_year=2024/census_year=2022/uf=SP/data.parquet
+  reports/territory/
+  quality/territory/
+  documentation/
+  experiments/index.html     # análises locais, fora do repositório
 ```
 
-O catálogo [`catalog.toml`](catalog.toml) separa a descoberta dos recursos da
-lógica do pipeline, permitindo incluir novos datasets e exceções históricas sem
-reescrever o downloader.
+O dicionário em [`docs/parquets.md`](docs/parquets.md) e os
+[`schemas em JSON`](docs/parquets.schema.json) são gerados dos arquivos reais e
+registram tipos, granularidade, chaves, cobertura e colunas.
 
 ## Tipagem e validação
 
-Existe apenas uma camada Parquet analítica. Todas as colunas originais são
-preservadas:
-
-- `ANO_ELEICAO`, `AA_ELEICAO` e `QT_*`: inteiro;
-- `VR_*`: `DECIMAL(20,2)`, sem arredondamento de ponto flutuante;
-- `DT_*`: data;
-- códigos, documentos, sequências e números de urna: texto;
-- campos vazios: `null`.
-
-Uma conversão inválida interrompe a partição e gera um relatório em
-`quality/failures/`; valores problemáticos nunca são transformados em nulos
-silenciosamente. Cada Parquet incorpora URL e SHA-256 da fonte, membro do ZIP e
-versão do schema. O `manifest.json` registra linhas, bytes, checksums e status da
-validação.
-
-## Views analíticas
-
-Além das cinco views de fonte, o DuckDB cria:
-
-- `candidate_vote_totals`: votos agregados por candidatura;
-- `candidate_finances`: receitas, contratado e pago agregados separadamente;
-- `candidate_metrics`: candidatos, votos e finanças em uma única visão.
-
-As finanças consideram prestações `FINAL` e `REGULARIZAÇÃO DA OMISSÃO`. Versões
-`PARCIAL` e `RELATÓRIO FINANCEIRO` são excluídas dos agregados para reduzir
-duplicação. Despesas contratadas e pagamentos permanecem tabelas distintas
-porque sua relação não é necessariamente um para um.
-
-## Documentação dos campos
-
-- [Dicionário dos Parquets](docs/parquets.md)
-- [Schemas em JSON](docs/parquets.schema.json)
-
-Esses documentos são gerados a partir dos arquivos reais e informam tipos,
-granularidade, chaves de junção, cobertura por ano e presença de cada coluna.
-
-## Fonte e limitações
-
-Os arquivos são obtidos do [Portal de Dados Abertos do
-TSE](https://dadosabertos.tse.jus.br/). Esta versão cobre os layouts padronizados
-de 2018 a 2024. Dados financeiros de 2002 a 2016 usam formatos históricos e ainda
-não fazem parte do pipeline.
-
-Este repositório não é mantido nem endossado pelo TSE. Os dados eleitorais
-permanecem sujeitos às definições, revisões e condições de uso da fonte oficial.
+Todas as colunas originais do TSE são preservadas. Quantidades são inteiros,
+valores monetários são `DECIMAL(20,2)`, datas são datas e códigos/documentos são
+texto. Conversões inválidas interrompem a partição e produzem relatório em
+`quality/failures/`; não viram nulos silenciosamente. O `manifest.json` registra
+fonte, SHA-256, linhas, bytes e status de validação.
 
 ## Desenvolvimento
 
 ```bash
-uv run pytest -q
-uvx ruff check src tests
-uvx ruff format --check src tests
-uv build
+nix develop --command uv run pytest -q
+nix develop --command ruff check src tests
+nix develop --command ruff format --check src tests
+nix develop --command uv build
 ```
 
 ## Licença
 
-O código do pipeline é distribuído sob a [licença MIT](LICENSE). Os dados
-publicados são reproduções transformadas de dados oficiais do TSE e mantêm sua
-atribuição à fonte.
+O código usa a [licença MIT](LICENSE). Os dados publicados são transformações
+de fontes oficiais e mantêm a atribuição ao TSE e ao IBGE. Este projeto não é
+mantido nem endossado por esses órgãos.

@@ -16,6 +16,27 @@ FAMILIES = {
     "revenues": "parquet/revenues",
     "expenses_contracted": "parquet/expenses/type=contracted",
     "expenses_paid": "parquet/expenses/type=paid",
+    "polling_places": "parquet/polling_places",
+    "electorate_profiles": "parquet/electorate_profiles",
+    "section_votes": "parquet/section_votes",
+    "section_turnout": "parquet/section_turnout",
+    "municipality_codes": "parquet/municipality_codes",
+    "census_basic": "parquet/census_basic",
+    "census_demography": "parquet/census_demography",
+    "census_race": "parquet/census_race",
+    "census_literacy": "parquet/census_literacy",
+    "census_households": "parquet/census_households",
+    "census_services": "parquet/census_services",
+    "census_surroundings": "parquet/census_surroundings",
+    "census_income": "parquet/census_income",
+    "census_sectors": "parquet/census_sectors",
+    "polling_sites": "parquet/polling_sites",
+    "sector_site_assignments": "parquet/sector_site_assignments",
+    "site_demographic_profiles": "parquet/site_demographic_profiles",
+    "site_context_indicators": "parquet/site_context_indicators",
+    "site_profile_comparison": "parquet/site_profile_comparison",
+    "site_turnout": "parquet/site_turnout",
+    "site_vote_results": "parquet/site_vote_results",
 }
 
 GRAINS = {
@@ -24,6 +45,27 @@ GRAINS = {
     "revenues": "Um registro de receita de campanha.",
     "expenses_contracted": "Uma despesa contratada pelo prestador de contas.",
     "expenses_paid": "Um pagamento associado a uma despesa contratada.",
+    "polling_places": "Uma seção vinculada a um local de votação.",
+    "electorate_profiles": "Um estrato demográfico do eleitorado de uma seção.",
+    "section_votes": "Votos de um votável em uma seção eleitoral.",
+    "section_turnout": "Apuração de um cargo em uma seção eleitoral.",
+    "municipality_codes": "Uma correspondência oficial entre município TSE e IBGE.",
+    "census_basic": "Agregados básicos de um setor censitário.",
+    "census_demography": "Agregados de idade e sexo de um setor censitário.",
+    "census_race": "Agregados de raça ou cor de um setor censitário.",
+    "census_literacy": "Agregados de alfabetização de um setor censitário.",
+    "census_households": "Características dos domicílios de um setor censitário.",
+    "census_services": "Serviços dos domicílios de um setor censitário.",
+    "census_surroundings": "Características urbanísticas do entorno de um setor.",
+    "census_income": "Rendimento da pessoa responsável por setor censitário.",
+    "census_sectors": "Uma geometria de setor censitário definitivo de 2022.",
+    "polling_sites": "Um sítio físico válido, possivelmente reunindo locais coincidentes.",
+    "sector_site_assignments": "Um setor inteiro associado ao sítio mais próximo no município.",
+    "site_demographic_profiles": "Uma categoria demográfica por sítio e fonte.",
+    "site_context_indicators": "Um indicador contextual auditável por sítio.",
+    "site_profile_comparison": "Uma métrica de discrepância por sítio e dimensão.",
+    "site_turnout": "Participação e abstenção agregadas por sítio.",
+    "site_vote_results": "Votação agregada por sítio e votável.",
 }
 
 JOINS = {
@@ -32,6 +74,27 @@ JOINS = {
     "revenues": "year + SQ_CANDIDATO; finanças por SQ_PRESTADOR_CONTAS",
     "expenses_contracted": "year + SQ_CANDIDATO; pagamentos por SQ_PRESTADOR_CONTAS + SQ_DESPESA",
     "expenses_paid": "year + SQ_PRESTADOR_CONTAS + SQ_DESPESA",
+    "polling_places": "year + SG_UF + CD_MUNICIPIO + NR_ZONA + NR_LOCAL_VOTACAO + NR_SECAO",
+    "electorate_profiles": "year + SG_UF + CD_MUNICIPIO + NR_ZONA + NR_LOCAL_VOTACAO + NR_SECAO",
+    "section_votes": "year + SG_UF + CD_MUNICIPIO + NR_ZONA + NR_LOCAL_VOTACAO + NR_SECAO",
+    "section_turnout": "year + SG_UF + CD_MUNICIPIO + NR_ZONA + NR_LOCAL_VOTACAO + NR_SECAO",
+    "municipality_codes": "CD_MUNICIPIO_TSE + SG_UF",
+    "census_basic": "CD_SETOR",
+    "census_demography": "CD_SETOR",
+    "census_race": "CD_SETOR",
+    "census_literacy": "CD_SETOR",
+    "census_households": "CD_SETOR",
+    "census_services": "CD_SETOR",
+    "census_surroundings": "CD_SETOR",
+    "census_income": "CD_SETOR",
+    "census_sectors": "CD_SETOR",
+    "polling_sites": "site_id",
+    "sector_site_assignments": "CD_SETOR + site_id",
+    "site_demographic_profiles": "site_id + source + dimension + category",
+    "site_context_indicators": "site_id + source + dimension + indicator",
+    "site_profile_comparison": "site_id + dimension",
+    "site_turnout": "site_id",
+    "site_vote_results": "site_id + CD_CARGO + NR_VOTAVEL + SQ_CANDIDATO",
 }
 
 
@@ -59,7 +122,11 @@ def generate_documentation(data_dir: Path) -> tuple[Path, Path]:
             schema = pq.read_schema(path)
             rows += metadata.num_rows
             size += path.stat().st_size
-            year = _partition(path, "year")
+            year = (
+                _partition(path, "year")
+                or _partition(path, "election_year")
+                or _partition(path, "census_year")
+            )
             uf = _partition(path, "uf")
             if year:
                 years.add(int(year))
@@ -145,7 +212,7 @@ def generate_documentation(data_dir: Path) -> tuple[Path, Path]:
         [
             "## Views DuckDB",
             "",
-            "As views de fonte são `candidates`, `votes`, `revenues`, `expenses_contracted` e `expenses_paid`.",
+            "As views de fonte têm os mesmos nomes das famílias Parquet documentadas acima.",
             "As views analíticas são `candidate_vote_totals`, `candidate_finances` e `candidate_metrics`.",
             "`candidate_finances` considera prestações FINAL e REGULARIZAÇÃO DA OMISSÃO e exclui versões parciais.",
             "Receitas, despesas contratadas e pagamentos são agregados separadamente antes da junção.",

@@ -25,6 +25,7 @@ def build_database(data_dir: Path) -> Path:
             "revenues",
             "votes",
             "candidates",
+            *FAMILIES.keys(),
         ):
             connection.execute(f"DROP VIEW IF EXISTS {view}")
         for view, relative_root in FAMILIES.items():

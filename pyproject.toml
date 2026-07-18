@@ -1,12 +1,17 @@
 [project]
 name = "tse-eleicoes"
-version = "0.1.0"
-description = "CLI reproduzível para baixar e converter dados eleitorais do TSE em Parquet"
+version = "0.2.0"
+description = "Pipeline e biblioteca para dados eleitorais e territoriais do TSE e Censo"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "duckdb>=1.2",
+  "geopandas>=1.0",
+  "matplotlib>=3.9",
   "pyarrow>=16",
+  "pyogrio>=0.10",
+  "pyproj>=3.7",
+  "shapely>=2.0",
 ]
 
 [project.scripts]
