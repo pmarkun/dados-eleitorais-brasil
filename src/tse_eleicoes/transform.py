@@ -158,7 +158,7 @@ def transform_resource(
                 match = pattern.fullmatch(filename)
                 if not match:
                     continue
-                uf = match.groupdict().get("uf", "BRASIL").upper()
+                uf = (match.groupdict().get("uf") or resource.uf or "BRASIL").upper()
                 if uf == "BRASIL" and not include_brasil:
                     continue
                 if ufs is not None and uf not in ufs:

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .catalog import load_catalog
-from .ckan import DiscoveryError, resolve_resource
+from .ckan import DiscoveryError, resolve_resources
 from .database import build_database
 from .download import download_resource
 from .documentation import generate_documentation
@@ -26,6 +26,7 @@ def _common(parser: argparse.ArgumentParser, *, data_dir: bool = True) -> None:
         help="Lista separada por vírgulas ou 'all'",
     )
     parser.add_argument("--catalog", type=Path, help="Catálogo TOML alternativo")
+    parser.add_argument("--ufs", default="all", help="Ex.: SP,RJ; padrão: todas")
     if data_dir:
         parser.add_argument(
             "--data-dir",
@@ -57,9 +58,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _common(transform)
     transform.add_argument(
-        "--ufs", default="all", help="Ex.: SP,RJ; padrão: todas, sem BRASIL"
-    )
-    transform.add_argument(
         "--include-brasil",
         action="store_true",
         help="Inclui também arquivos *_BRASIL.csv",
@@ -71,9 +69,6 @@ def build_parser() -> argparse.ArgumentParser:
 
     sync = sub.add_parser("sync", help="Resolve, baixa e transforma em uma execução")
     _common(sync)
-    sync.add_argument(
-        "--ufs", default="all", help="Ex.: SP,RJ; padrão: todas, sem BRASIL"
-    )
     sync.add_argument("--include-brasil", action="store_true")
     sync.add_argument("--force", action="store_true")
     sync.add_argument("--verify-existing", action="store_true")
@@ -96,39 +91,88 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path(os.environ.get("TSE_DATA_DIR", "data")),
     )
+
+    territory_sync = sub.add_parser(
+        "territory-sync",
+        help="Baixa, cruza e documenta TSE e Censo por local de votação",
+    )
+    territory_sync.add_argument("--election-year", type=int, default=2024)
+    territory_sync.add_argument("--census-year", type=int, default=2022)
+    territory_sync.add_argument("--ufs", required=True, help="Ex.: SP ou SP,RJ")
+    territory_sync.add_argument(
+        "--data-dir",
+        type=Path,
+        default=Path(os.environ.get("TSE_DATA_DIR", "data")),
+    )
+    territory_sync.add_argument("--force", action="store_true")
+    territory_sync.add_argument("--verify-existing", action="store_true")
+
+    territory_build = sub.add_parser(
+        "territory-build",
+        help="Cruza fontes territoriais já transformadas, sem baixar novamente",
+    )
+    territory_build.add_argument("--election-year", type=int, default=2024)
+    territory_build.add_argument("--census-year", type=int, default=2022)
+    territory_build.add_argument("--ufs", required=True, help="Ex.: SP ou SP,RJ")
+    territory_build.add_argument(
+        "--data-dir",
+        type=Path,
+        default=Path(os.environ.get("TSE_DATA_DIR", "data")),
+    )
+    territory_build.add_argument("--force", action="store_true")
+
+    territory_report = sub.add_parser(
+        "territory-report", help="Regenera o relatório territorial sem baixar fontes"
+    )
+    territory_report.add_argument("--election-year", type=int, default=2024)
+    territory_report.add_argument("--census-year", type=int, default=2022)
+    territory_report.add_argument("--ufs", required=True, help="Ex.: SP ou SP,RJ")
+    territory_report.add_argument(
+        "--data-dir",
+        type=Path,
+        default=Path(os.environ.get("TSE_DATA_DIR", "data")),
+    )
+
     return parser
 
 
 def _selection(args):
     catalog = load_catalog(args.catalog)
     years = parse_years(args.years)
-    names = parse_names(args.datasets, set(catalog))
+    if args.datasets.strip().lower() == "all":
+        names = sorted(name for name, spec in catalog.items() if spec.included_in_all)
+    else:
+        names = parse_names(args.datasets, set(catalog))
     return catalog, years, names
 
 
-def _resolve(catalog, years, names):
+def _resolve(catalog, years, names, ufs=None):
     resources = []
     for year in years:
         for name in names:
-            resources.append((catalog[name], resolve_resource(catalog[name], year)))
+            resources.extend(
+                (catalog[name], resource)
+                for resource in resolve_resources(catalog[name], year, ufs=ufs)
+            )
     return resources
 
 
-def _list_resources(catalog, years, names) -> int:
+def _list_resources(catalog, years, names, ufs=None) -> int:
     unavailable = 0
     for year in years:
         for name in names:
             spec = catalog[name]
             try:
-                resource = resolve_resource(spec, year)
+                resources = resolve_resources(spec, year, ufs=ufs)
             except DiscoveryError as exc:
                 unavailable += 1
                 print(f"{year}  {name:12}  indisponível")
                 print(f"      motivo: {exc}")
                 continue
-            print(f"{resource.year}  {spec.name:12}  {resource.resource_name}")
-            print(f"      pacote: {resource.package}")
-            print(f"      url:    {resource.url}")
+            for resource in resources:
+                print(f"{resource.year}  {spec.name:20}  {resource.resource_name}")
+                print(f"      pacote: {resource.package}")
+                print(f"      url:    {resource.url}")
     return 1 if unavailable else 0
 
 
@@ -151,6 +195,48 @@ def _cleanup_archives(data_dir: Path, archives: dict[str, Path]) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command in {"territory-sync", "territory-build", "territory-report"}:
+            from .territorial import (
+                build_territory,
+                generate_territory_report,
+                sync_territory_sources,
+            )
+
+            data_dir = args.data_dir.expanduser().resolve()
+            ufs = parse_ufs(args.ufs)
+            if not ufs:
+                raise ValueError(
+                    "territory-sync/report exige uma lista explícita de UFs"
+                )
+            if args.command == "territory-sync":
+                sync_territory_sources(
+                    data_dir,
+                    election_year=args.election_year,
+                    census_year=args.census_year,
+                    ufs=ufs,
+                    force=args.force,
+                    verify_existing=args.verify_existing,
+                )
+            if args.command in {"territory-sync", "territory-build"}:
+                for uf in sorted(ufs):
+                    build_territory(
+                        data_dir,
+                        election_year=args.election_year,
+                        census_year=args.census_year,
+                        uf=uf,
+                        force=args.force,
+                    )
+                generate_documentation(data_dir)
+                build_database(data_dir)
+            for uf in sorted(ufs):
+                generate_territory_report(
+                    data_dir,
+                    election_year=args.election_year,
+                    census_year=args.census_year,
+                    uf=uf,
+                )
+            return 0
+
         if args.command == "catalog":
             for name, spec in load_catalog(args.catalog).items():
                 outputs = ", ".join(output.name for output in spec.outputs)
@@ -166,10 +252,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         catalog, years, names = _selection(args)
+        ufs = parse_ufs(args.ufs)
         if args.command == "list":
-            return _list_resources(catalog, years, names)
+            return _list_resources(catalog, years, names, ufs)
 
-        resolved = _resolve(catalog, years, names)
+        resolved = _resolve(catalog, years, names, ufs)
 
         data_dir = args.data_dir.expanduser().resolve()
         # Revenues and expenses share the same archive; handle each URL once.
@@ -196,7 +283,6 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "download":
             return 0
 
-        ufs = parse_ufs(args.ufs)
         for spec, resource in resolved:
             transform_resource(
                 spec,

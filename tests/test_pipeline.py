@@ -139,8 +139,8 @@ def test_sync_cleans_shared_archive_only_after_all_transforms(tmp_path, monkeypa
     raw.write_bytes(b"zip")
     calls = []
 
-    def resolve(spec, year):
-        return _resource(spec.name, raw.name, "https://cdn.tse.jus.br/")
+    def resolve(spec, year, ufs=None):
+        return [_resource(spec.name, raw.name, "https://cdn.tse.jus.br/")]
 
     def download(*args, **kwargs):
         return raw
@@ -150,7 +150,7 @@ def test_sync_cleans_shared_archive_only_after_all_transforms(tmp_path, monkeypa
         calls.append(spec.name)
         return []
 
-    monkeypatch.setattr(cli, "resolve_resource", resolve)
+    monkeypatch.setattr(cli, "resolve_resources", resolve)
     monkeypatch.setattr(cli, "download_resource", download)
     monkeypatch.setattr(cli, "transform_resource", transform)
     monkeypatch.setattr(cli, "generate_documentation", lambda data_dir: None)
@@ -180,8 +180,10 @@ def test_sync_preserves_archive_when_transform_fails(tmp_path, monkeypatch):
 
     monkeypatch.setattr(
         cli,
-        "resolve_resource",
-        lambda spec, year: _resource(spec.name, raw.name, "https://cdn.tse.jus.br/"),
+        "resolve_resources",
+        lambda spec, year, ufs=None: [
+            _resource(spec.name, raw.name, "https://cdn.tse.jus.br/")
+        ],
     )
     monkeypatch.setattr(cli, "download_resource", lambda *args, **kwargs: raw)
 

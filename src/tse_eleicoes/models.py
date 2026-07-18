@@ -18,6 +18,8 @@ class DatasetSpec:
     package_overrides: dict[str, str]
     resource_patterns: tuple[str, ...]
     outputs: tuple[OutputSpec, ...]
+    resource_scope: str = "single"
+    included_in_all: bool = True
 
     def package_for(self, year: int) -> str:
         return self.package_overrides.get(str(year), self.package.format(year=year))
@@ -32,6 +34,7 @@ class RemoteResource:
     resource_name: str
     url: str
     format: str
+    uf: str | None = None
 
     @property
     def filename(self) -> str:

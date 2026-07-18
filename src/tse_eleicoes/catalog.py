@@ -37,5 +37,7 @@ def load_catalog(path: str | Path | None = None) -> dict[str, DatasetSpec]:
             },
             resource_patterns=tuple(item["resource_patterns"]),
             outputs=outputs,
+            resource_scope=item.get("resource_scope", "single"),
+            included_in_all=item.get("included_in_all", True),
         )
     return result

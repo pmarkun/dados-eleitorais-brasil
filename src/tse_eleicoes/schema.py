@@ -7,7 +7,13 @@ import pyarrow.compute as pc
 
 
 SCHEMA_VERSION = 2
-DATE_FORMATS = ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y")
+DATE_FORMATS = (
+    "%d/%m/%Y",
+    "%Y-%m-%d",
+    "%d-%m-%Y",
+    "%d/%m/%Y %H:%M:%S",
+    "%Y-%m-%d %H:%M:%S",
+)
 
 
 class ConversionError(RuntimeError):
