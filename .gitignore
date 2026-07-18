@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+data/
+*.part
+dist/
+
+# Entregáveis da análise exploratória anterior, preservados apenas localmente.
+build_card.py
+build_report.py
+card_numeros_urna_2024.png
+relatorio_numeros_urna_2024.docx

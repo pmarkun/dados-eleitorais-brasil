@@ -1,0 +1,3624 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-07-18T15:19:28.729725+00:00",
+  "datasets": {
+    "candidates": {
+      "path": "parquet/candidates",
+      "grain": "Uma candidatura por eleição e unidade eleitoral.",
+      "join_keys": "year + SQ_CANDIDATO",
+      "files": 108,
+      "rows": 1081246,
+      "bytes": 61650439,
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "ufs": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "BR",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "columns": [
+        {
+          "name": "ANO_ELEICAO",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Ano da eleição."
+        },
+        {
+          "name": "CD_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_COR_RACA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ESTADO_CIVIL",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_GENERO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_GRAU_INSTRUCAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_OCUPACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_CANDIDATURA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SIT_TOT_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "DS_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COMPOSICAO_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COMPOSICAO_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COR_RACA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_EMAIL",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ESTADO_CIVIL",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_GENERO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_GRAU_INSTRUCAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_OCUPACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_CANDIDATURA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SIT_TOT_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DT_ELEICAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_GERACAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_NASCIMENTO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "HH_GERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_SOCIAL_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_URNA_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NR_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Número do candidato na urna; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_TITULO_ELEITORAL_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SG_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF_NASCIMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SQ_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador sequencial do candidato no TSE."
+        },
+        {
+          "name": "SQ_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "TP_ABRANGENCIA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_AGREMIACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        }
+      ]
+    },
+    "votes": {
+      "path": "parquet/votes",
+      "grain": "Votos nominais por candidato, município e zona eleitoral.",
+      "join_keys": "year + SQ_CANDIDATO",
+      "files": 108,
+      "rows": 19758780,
+      "bytes": 218843811,
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "ufs": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "BR",
+        "CE",
+        "DF",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "columns": [
+        {
+          "name": "ANO_ELEICAO",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Ano da eleição."
+        },
+        {
+          "name": "CD_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_DETALHE_SITUACAO_CAND",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_MUNICIPIO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_CANDIDATURA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_CASSACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_DCONST_DIPLOMA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_DIPLOMA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SITUACAO_JULGAMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_SIT_TOT_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "DS_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COMPOSICAO_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COMPOSICAO_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_DETALHE_SITUACAO_CAND",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_CANDIDATURA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_CASSACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_DCONST_DIPLOMA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_DIPLOMA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SITUACAO_JULGAMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_SIT_TOT_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DT_ELEICAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_GERACAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "HH_GERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_MUNICIPIO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_SOCIAL_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_DESTINACAO_VOTOS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_URNA_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NR_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Número do candidato na urna; preservado como texto."
+        },
+        {
+          "name": "NR_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_ZONA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "QT_VOTOS_NOMINAIS",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Quantidade informada pelo TSE."
+        },
+        {
+          "name": "QT_VOTOS_NOMINAIS_VALIDOS",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Quantidade informada pelo TSE."
+        },
+        {
+          "name": "SG_FEDERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SQ_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador sequencial do candidato no TSE."
+        },
+        {
+          "name": "SQ_COLIGACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "ST_VOTO_EM_TRANSITO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_ABRANGENCIA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_AGREMIACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        }
+      ]
+    },
+    "revenues": {
+      "path": "parquet/revenues",
+      "grain": "Um registro de receita de campanha.",
+      "join_keys": "year + SQ_CANDIDATO; finanças por SQ_PRESTADOR_CONTAS",
+      "files": 104,
+      "rows": 4964810,
+      "bytes": 306175816,
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "ufs": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "columns": [
+        {
+          "name": "AA_ELEICAO",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Ano da eleição."
+        },
+        {
+          "name": "CD_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_CARGO_CANDIDATO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_CNAE_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ESFERA_PARTIDARIA_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ESPECIE_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_FONTE_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_MUNICIPIO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_NATUREZA_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ORIGEM_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "DS_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_CARGO_CANDIDATO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_CNAE_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_COR_RACA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ESFERA_PARTIDARIA_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ESPECIE_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_FONTE_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_GENERO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_NATUREZA_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_NATUREZA_RECURSO_ESTIMAVEL",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ORIGEM_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DT_ELEICAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_GERACAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_PRESTACAO_CONTAS",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_RECEITA",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "HH_GERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_DOADOR_RFB",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_MUNICIPIO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NR_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Número do candidato na urna; preservado como texto."
+        },
+        {
+          "name": "NR_CANDIDATO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CNPJ_PRESTADOR_CONTA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_CNPJ_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_VICE_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_DOCUMENTO_DOACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_RECIBO_DOACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SG_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_PARTIDO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SQ_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador sequencial do candidato no TSE."
+        },
+        {
+          "name": "SQ_CANDIDATO_DOADOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SQ_PRESTADOR_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador da prestação de contas no TSE."
+        },
+        {
+          "name": "SQ_RECEITA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "ST_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_PRESTACAO_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "VR_RECEITA",
+          "types": [
+            "decimal128(20, 2)"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Valor monetário em reais, com duas casas decimais."
+        }
+      ]
+    },
+    "expenses_contracted": {
+      "path": "parquet/expenses/type=contracted",
+      "grain": "Uma despesa contratada pelo prestador de contas.",
+      "join_keys": "year + SQ_CANDIDATO; pagamentos por SQ_PRESTADOR_CONTAS + SQ_DESPESA",
+      "files": 104,
+      "rows": 12341121,
+      "bytes": 595443744,
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "ufs": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "columns": [
+        {
+          "name": "AA_ELEICAO",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Ano da eleição."
+        },
+        {
+          "name": "CD_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_CARGO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_CNAE_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ESFERA_PART_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_MUNICIPIO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ORIGEM_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "DS_CARGO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_CARGO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_CNAE_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ESFERA_PART_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ORIGEM_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_TIPO_DOCUMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_TIPO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DT_DESPESA",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_ELEICAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_GERACAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_PRESTACAO_CONTAS",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "HH_GERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_FORNECEDOR_RFB",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_MUNICIPIO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_PARTIDO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NR_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Número do candidato na urna; preservado como texto."
+        },
+        {
+          "name": "NR_CANDIDATO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CNPJ_PRESTADOR_CONTA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_CNPJ_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_CPF_VICE_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_DOCUMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "NR_PARTIDO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SG_PARTIDO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_PARTIDO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UE",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SG_UF_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SQ_CANDIDATO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador sequencial do candidato no TSE."
+        },
+        {
+          "name": "SQ_CANDIDATO_FORNECEDOR",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SQ_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SQ_PRESTADOR_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador da prestação de contas no TSE."
+        },
+        {
+          "name": "ST_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_PRESTACAO_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "VR_DESPESA_CONTRATADA",
+          "types": [
+            "decimal128(20, 2)"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Valor monetário em reais, com duas casas decimais."
+        }
+      ]
+    },
+    "expenses_paid": {
+      "path": "parquet/expenses/type=paid",
+      "grain": "Um pagamento associado a uma despesa contratada.",
+      "join_keys": "year + SQ_PRESTADOR_CONTAS + SQ_DESPESA",
+      "files": 104,
+      "rows": 10699957,
+      "bytes": 306374720,
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "ufs": [
+        "AC",
+        "AL",
+        "AM",
+        "AP",
+        "BA",
+        "CE",
+        "ES",
+        "GO",
+        "MA",
+        "MG",
+        "MS",
+        "MT",
+        "PA",
+        "PB",
+        "PE",
+        "PI",
+        "PR",
+        "RJ",
+        "RN",
+        "RO",
+        "RR",
+        "RS",
+        "SC",
+        "SE",
+        "SP",
+        "TO"
+      ],
+      "columns": [
+        {
+          "name": "AA_ELEICAO",
+          "types": [
+            "int64"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Ano da eleição."
+        },
+        {
+          "name": "CD_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ESPECIE_RECURSO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_FONTE_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_NATUREZA_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_ORIGEM_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "CD_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "DS_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ESPECIE_RECURSO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_FONTE_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_NATUREZA_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_ORIGEM_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DS_TIPO_DOCUMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "DT_ELEICAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_GERACAO",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_PAGTO_DESPESA",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "DT_PRESTACAO_CONTAS",
+          "types": [
+            "date32[day]"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Data informada pelo TSE."
+        },
+        {
+          "name": "HH_GERACAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NM_TIPO_ELEICAO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "NR_DOCUMENTO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SG_UF",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "SQ_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SQ_PARCELAMENTO_DESPESA",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Código ou identificador original do TSE; preservado como texto."
+        },
+        {
+          "name": "SQ_PRESTADOR_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Identificador da prestação de contas no TSE."
+        },
+        {
+          "name": "ST_TURNO",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "TP_PRESTACAO_CONTAS",
+          "types": [
+            "string"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Campo original do TSE; sem descrição específica catalogada."
+        },
+        {
+          "name": "VR_PAGTO_DESPESA",
+          "types": [
+            "decimal128(20, 2)"
+          ],
+          "nullable": true,
+          "years": [
+            2018,
+            2020,
+            2022,
+            2024
+          ],
+          "description": "Valor monetário em reais, com duas casas decimais."
+        }
+      ]
+    }
+  }
+}

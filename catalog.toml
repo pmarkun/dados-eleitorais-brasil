@@ -1,0 +1,48 @@
+[datasets.candidates]
+label = "Candidatos"
+package = "candidatos-{year}"
+resource_patterns = ["^Candidatos$"]
+
+[datasets.candidates.package_overrides]
+"2020" = "candidatos-2020-subtemas"
+
+[[datasets.candidates.outputs]]
+name = "main"
+member_pattern = "^consulta_cand_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[datasets.votes]
+label = "Votação nominal por município e zona"
+package = "resultados-{year}"
+resource_patterns = ["^Votação nominal por município e zona$"]
+
+[[datasets.votes.outputs]]
+name = "main"
+member_pattern = "^votacao_candidato_munzona_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[datasets.revenues]
+label = "Receitas de candidatos"
+package = "prestacao-de-contas-eleitorais-{year}"
+resource_patterns = ["^Prestação de contas de candidatos$", "^Candidatos$"]
+
+[datasets.revenues.package_overrides]
+"2022" = "dadosabertos-tse-jus-br-dataset-prestacao-de-contas-eleitorais-2022"
+
+[[datasets.revenues.outputs]]
+name = "main"
+member_pattern = "^receitas_candidatos_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[datasets.expenses]
+label = "Despesas de candidatos"
+package = "prestacao-de-contas-eleitorais-{year}"
+resource_patterns = ["^Prestação de contas de candidatos$", "^Candidatos$"]
+
+[datasets.expenses.package_overrides]
+"2022" = "dadosabertos-tse-jus-br-dataset-prestacao-de-contas-eleitorais-2022"
+
+[[datasets.expenses.outputs]]
+name = "contracted"
+member_pattern = "^despesas_contratadas_candidatos_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
+
+[[datasets.expenses.outputs]]
+name = "paid"
+member_pattern = "^despesas_pagas_candidatos_{year}_(?P<uf>[A-Z]{{2}}|BRASIL)\\.csv$"
